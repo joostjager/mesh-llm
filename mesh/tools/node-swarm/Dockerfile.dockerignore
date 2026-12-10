@@ -1,0 +1,11 @@
+**
+!Cargo.toml
+!mesh/
+!mesh/crates/
+!mesh/crates/mesh-llm-protocol/
+!mesh/crates/mesh-llm-protocol/**
+!mesh/tools/
+!mesh/tools/node-swarm/
+!mesh/tools/node-swarm/**
+mesh/tools/node-swarm/target/
+mesh/tools/node-swarm/evidence/

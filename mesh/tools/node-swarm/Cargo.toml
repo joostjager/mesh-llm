@@ -1,0 +1,41 @@
+[package]
+name = "mesh-node-swarm"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+description = "Single-process synthetic MeshLLM peers with shared dummy inference"
+license = "MIT OR Apache-2.0"
+publish = false
+
+# Deliberately independent: adding this tool does not alter the product workspace.
+[workspace]
+
+[dependencies]
+anyhow = "1"
+base64 = "0.22"
+clap = { version = "4", features = ["derive"] }
+futures-util = { version = "0.3", features = ["sink"] }
+hex = "0.4"
+iroh = { version = "=1.4.1", default-features = false, features = ["tls-aws-lc-rs"] }
+mesh-llm-protocol = { path = "../../crates/mesh-llm-protocol" }
+nostr = { version = "0.45", default-features = false, features = ["std"] }
+prost = "0.14"
+rand = "0.9"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["rt", "net", "io-util", "time", "signal", "sync", "macros"] }
+tokio-tungstenite = { version = "0.29", features = ["rustls-tls-native-roots"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+[dev-dependencies]
+nostr = { version = "0.45", default-features = false, features = ["std", "os-rng"] }
+
+[lints.clippy]
+too_many_lines = "deny"
+cognitive_complexity = "deny"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = "debuginfo"

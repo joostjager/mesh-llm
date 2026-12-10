@@ -1,0 +1,30 @@
+set working-directory := "../../.."
+manifest := justfile_directory() / "Cargo.toml"
+export CARGO_TARGET_DIR := justfile_directory() / "target"
+
+# Build a native optimized binary, without building either MeshLLM or Skippy.
+default: build
+
+build:
+    cargo build --manifest-path {{manifest}} --release --locked
+
+check:
+    cargo fmt --manifest-path {{manifest}} --check
+    cargo check --manifest-path {{manifest}} --locked
+    cargo clippy --manifest-path {{manifest}} --all-targets --locked -- -D warnings
+    cargo test --manifest-path {{manifest}} --locked
+    cargo doc --manifest-path {{manifest}} --no-deps --locked
+
+run *args: build
+    {{justfile_directory()}}/target/release/mesh-node-swarm {{args}}
+
+# Resolve dependencies when updating this tool's standalone lockfile.
+lock:
+    cargo generate-lockfile --manifest-path {{manifest}} --offline
+
+format:
+    cargo fmt --manifest-path {{manifest}}
+
+# Build for Apple Silicon Docker Desktop without amd64 emulation.
+image:
+    docker build --platform linux/arm64 -f mesh/tools/node-swarm/Dockerfile -t mesh-node-swarm:arm64 .
